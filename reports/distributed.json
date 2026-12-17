@@ -1,0 +1,15 @@
+{
+  "verified": 1000,
+  "workers": {
+    "worker-2": 334,
+    "worker-1": 333,
+    "worker-3": 333
+  },
+  "pids": {
+    "worker-2": 32592,
+    "worker-1": 24360,
+    "worker-3": 28032
+  },
+  "pending": 0,
+  "stream_length": 0
+}

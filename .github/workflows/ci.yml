@@ -1,0 +1,37 @@
+name: Test and package
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYFLUX_TEST_DATABASE: "1"
+      PYFLUX_TEST_REDIS: "1"
+      PYFLUX_TEST_LOCUST: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.17"
+      - run: uv sync --locked --python 3.12
+      - run: uv run --locked ruff check . && uv run --locked ruff format --check .
+      - run: uv run --locked mypy src
+      - run: docker compose up -d --wait
+      - run: uv run --locked python -m pytest -q --cov=pyflux --cov-report=term-missing
+      - run: uv run --locked python benchmarks/check_reports.py
+      - run: uv build
+      - name: Verify installed wheel
+        run: |
+          uv venv --python 3.12 .venv-wheel
+          uv pip install --python .venv-wheel/bin/python dist/*.whl
+          .venv-wheel/bin/pyflux worker start --help
+          .venv-wheel/bin/python -I -c 'from pyflux.demo import app; app.submit("square", 12); assert app.run_next().result == 144'
+          uv run --locked python scripts/check_dist.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pyflux-distributions
+          path: dist/
+      - if: always()
+        run: docker compose down

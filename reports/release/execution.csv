@@ -1,0 +1,9 @@
+Workload,Mode,Median_seconds,Speedup
+io,sequential,0.803433,1.000
+io,asyncio,0.217065,3.701
+io,thread,0.203752,3.943
+io,process,1.534041,0.524
+cpu,sequential,1.642373,1.000
+cpu,asyncio,1.570960,1.045
+cpu,thread,1.550823,1.059
+cpu,process,2.257831,0.727

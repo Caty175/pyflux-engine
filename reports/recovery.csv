@@ -1,0 +1,3 @@
+lease_ms,trials,detect_claim_ms,new_lease_ms,execute_ack_ms,total_ms
+1500,3,1578.552,1.279,6.216,1584.93
+15000,3,15839.655,1.579,20.612,15863.75

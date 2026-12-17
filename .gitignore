@@ -1,0 +1,16 @@
+.tools/
+.venv/
+__pycache__/
+*.egg-info/
+.*_cache/
+.coverage
+.hypothesis/
+dist/
+build/
+
+.env
+.env.*
+!.env.example
+coverage.xml
+htmlcov/
+.venv-wheel/

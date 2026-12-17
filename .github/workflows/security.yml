@@ -1,0 +1,19 @@
+name: Dependency audit
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [uv.lock, pyproject.toml]
+  schedule:
+    - cron: "20 7 * * 1"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.17"
+      - run: uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt
+      - run: uvx pip-audit --no-deps --disable-pip -r requirements.txt

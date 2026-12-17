@@ -1,0 +1,99 @@
+{
+  "python": "3.12.16",
+  "system": "Windows",
+  "tasks": 10000,
+  "seconds": [
+    0.11177119996864349,
+    0.12316730001475662,
+    0.12355719995684922,
+    0.12037700007203966,
+    0.1273578000254929,
+    0.15279570000711828,
+    0.13695469999220222
+  ],
+  "median_seconds": 0.12355719995684922,
+  "peak_bytes": 8074140,
+  "retained_with_results": 7865128,
+  "cpu": [
+    {
+      "function": "heap.py:49 sift_down",
+      "calls": 9999,
+      "self_seconds": 0.0572164
+    },
+    {
+      "function": "uuid.py:139 __init__",
+      "calls": 10000,
+      "self_seconds": 0.0302473
+    },
+    {
+      "function": "engine.py:22 locked",
+      "calls": 30003,
+      "self_seconds": 0.029019600000000003
+    },
+    {
+      "function": "~:0 <built-in method builtins.len>",
+      "calls": 255032,
+      "self_seconds": 0.023548000000000003
+    },
+    {
+      "function": "engine.py:66 submit",
+      "calls": 10000,
+      "self_seconds": 0.0214799
+    },
+    {
+      "function": "inspect.py:2164 _signature_is_functionlike",
+      "calls": 10001,
+      "self_seconds": 0.013798000000000001
+    },
+    {
+      "function": "executor.py:8 execute",
+      "calls": 10000,
+      "self_seconds": 0.0129175
+    },
+    {
+      "function": "~:0 <built-in method builtins.isinstance>",
+      "calls": 110008,
+      "self_seconds": 0.0125137
+    },
+    {
+      "function": "inspect.py:391 _has_code_flag",
+      "calls": 10001,
+      "self_seconds": 0.009713000000000001
+    },
+    {
+      "function": "engine.py:119 _claim_entry",
+      "calls": 10001,
+      "self_seconds": 0.0095805
+    }
+  ],
+  "allocations": [
+    {
+      "file": "executor.py",
+      "bytes": 4951776
+    },
+    {
+      "file": "engine.py",
+      "bytes": 1823256
+    },
+    {
+      "file": "uuid.py",
+      "bytes": 770056
+    },
+    {
+      "file": "profiling.py",
+      "bytes": 319920
+    },
+    {
+      "file": "tracemalloc.py",
+      "bytes": 128
+    },
+    {
+      "file": "registry.py",
+      "bytes": 64
+    },
+    {
+      "file": "heap.py",
+      "bytes": 56
+    }
+  ]
+}

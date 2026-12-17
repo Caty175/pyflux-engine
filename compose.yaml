@@ -1,0 +1,27 @@
+name: pyflux-engine
+services:
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis-data:/data
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: pyflux
+      POSTGRES_DB: pyflux
+      POSTGRES_PASSWORD: ${PYFLUX_POSTGRES_PASSWORD:-pyflux_dev}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pyflux"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres-data:
+  redis-data:

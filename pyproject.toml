@@ -1,0 +1,45 @@
+[project]
+name = "pyflux-engine"
+version = "0.1.0"
+description = "Local and Redis-backed Python task scheduling with durable PostgreSQL workflows"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "alembic>=1.16",
+    "fastapi>=0.168.1",
+    "httpx>=0.29.0",
+    "prometheus-client>=0.22.1",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2",
+    "redis>=5,<7",
+    "sqlalchemy>=2",
+    "typer",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pyflux"
+source-include = ["uv.lock", "scripts/*.py", "docs/**", "examples/**/*.py", "benchmarks/**/*.py", "tests/**/*.py", "reports/**/*.csv", "reports/**/*.json", "compose.yaml", "CHANGELOG.md", ".env.example"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "hypothesis",
+    "pytest-benchmark",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "psutil>=7.2.2",
+    "locust>=2.32,<3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+[project.scripts]
+pyflux = "pyflux.cli:main"

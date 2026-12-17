@@ -1,0 +1,23 @@
+name: Benchmark and profile
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.17"
+      - run: uv sync --locked --python 3.12
+      - run: docker compose up -d --wait redis
+      - run: uv run --locked python -m benchmarks.run_all
+      - run: uv run --locked python benchmarks/profiling.py --save reports/release/profile.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pyflux-benchmarks
+          path: reports/release/
+      - if: always()
+        run: docker compose down

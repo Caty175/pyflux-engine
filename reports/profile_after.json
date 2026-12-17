@@ -1,0 +1,99 @@
+{
+  "python": "3.12.16",
+  "system": "Windows",
+  "tasks": 10000,
+  "seconds": [
+    0.10297190002165735,
+    0.10261880001053214,
+    0.10397749999538064,
+    0.12059250008314848,
+    0.11389689997304231,
+    0.12242979998700321,
+    0.12197189999278635
+  ],
+  "median_seconds": 0.11389689997304231,
+  "peak_bytes": 5162280,
+  "retained_with_results": 3785064,
+  "cpu": [
+    {
+      "function": "uuid.py:139 __init__",
+      "calls": 10000,
+      "self_seconds": 0.0434413
+    },
+    {
+      "function": "heap.py:49 sift_down",
+      "calls": 9999,
+      "self_seconds": 0.036481400000000004
+    },
+    {
+      "function": "engine.py:66 submit",
+      "calls": 10000,
+      "self_seconds": 0.0332346
+    },
+    {
+      "function": "engine.py:22 locked",
+      "calls": 20002,
+      "self_seconds": 0.027181900000000002
+    },
+    {
+      "function": "inspect.py:2164 _signature_is_functionlike",
+      "calls": 10001,
+      "self_seconds": 0.015962
+    },
+    {
+      "function": "~:0 <built-in method builtins.isinstance>",
+      "calls": 100007,
+      "self_seconds": 0.0137275
+    },
+    {
+      "function": "uuid.py:280 __str__",
+      "calls": 10000,
+      "self_seconds": 0.013523100000000001
+    },
+    {
+      "function": "task.py:13 <lambda>",
+      "calls": 10000,
+      "self_seconds": 0.012861800000000001
+    },
+    {
+      "function": "uuid.py:723 uuid4",
+      "calls": 10000,
+      "self_seconds": 0.0123608
+    },
+    {
+      "function": "heap.py:25 push",
+      "calls": 10000,
+      "self_seconds": 0.0118405
+    }
+  ],
+  "allocations": [
+    {
+      "file": "engine.py",
+      "bytes": 2383192
+    },
+    {
+      "file": "uuid.py",
+      "bytes": 770056
+    },
+    {
+      "file": "profiling.py",
+      "bytes": 319920
+    },
+    {
+      "file": "executor.py",
+      "bytes": 311776
+    },
+    {
+      "file": "tracemalloc.py",
+      "bytes": 128
+    },
+    {
+      "file": "registry.py",
+      "bytes": 64
+    },
+    {
+      "file": "heap.py",
+      "bytes": 56
+    }
+  ]
+}

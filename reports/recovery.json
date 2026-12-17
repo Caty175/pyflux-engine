@@ -1,0 +1,16 @@
+{
+    "task_id":  "d33813b1-883c-4174-9866-de5c5266b9b2",
+    "terminated_pid":  29724,
+    "starts":  2,
+    "pending":  0,
+    "lease_ms":  1500,
+    "recovery_seconds":  1.672,
+    "outcome":  {
+                    "status":  "SUCCESS",
+                    "result":  12345,
+                    "error":  null,
+                    "worker":  "replacement",
+                    "attempt":  1,
+                    "pid":  26672
+                }
+}
