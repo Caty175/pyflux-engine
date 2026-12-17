@@ -36,7 +36,12 @@ def main():
             raise ValueError("Invalid wheel checksum")
         check_files(
             archive.namelist(),
-            modules | {"pyflux/py.typed", f"{stem}.dist-info/entry_points.txt"},
+            modules
+            | {
+                "pyflux/py.typed",
+                f"{stem}.dist-info/entry_points.txt",
+                f"{stem}.dist-info/licenses/LICENSE",
+            },
         )
     with tarfile.open(source) as archive:
         paths = {p.removeprefix(stem + "/") for p in archive.getnames()}
@@ -46,6 +51,7 @@ def main():
             | {
                 "pyproject.toml",
                 "README.md",
+                "LICENSE",
                 "CHANGELOG.md",
                 "docs/release.md",
                 "compose.yaml",

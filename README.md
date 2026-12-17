@@ -607,3 +607,13 @@ fails a poll still pending after ten seconds. [Sample results](reports/locust_st
 from a 10-second run with four users and one two-slot worker show 192 HTTP
 requests, zero failures and a 46 ms P95 response time, including individual polls. They do not measure
 end-to-end task latency or maximum sustainable throughput.
+
+## Development and licensing
+
+The Typer CLI exposes `pyflux migrate` and `pyflux worker start`. SQLAlchemy
+Core runs monitoring queries and provides Alembic connections. Psycopg
+executes the transactional task and outbox operations. Run
+`uv run pytest tests/unit/test_benchmarks.py --benchmark-only` for a quick
+pytest-benchmark comparison of heap and sorted-list insertion.
+
+PyFlux Engine is licensed under the [Apache License 2.0](LICENSE).

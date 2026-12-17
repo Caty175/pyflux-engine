@@ -10,6 +10,7 @@ broker from production.
 ```powershell
 uv sync --locked
 docker compose up -d --wait
+$env:PYFLUX_TEST_LOCUST = "1"
 $env:PYFLUX_TEST_DATABASE = "1"
 $env:PYFLUX_TEST_REDIS = "1"
 uv run --locked ruff check .
@@ -36,8 +37,8 @@ None of these workflows publishes to a package index or makes a release.
 ## Distribution checklist
 
 - Review the release notes, benchmark conditions and API limitations.
-- Confirm the intended distribution license and repository owner before
-  distributing the package. This checkout does not specify a license.
+- Verify that both distributions include the Apache-2.0 license and that
+  the GitHub destination is Caty175/pyflux-engine.
 - Review the staged files. Exclude local credentials, environments and the
   source brief. Confirm CI, dependency audit and installation checks pass.
 - Use the reviewed version and matching tag v0.1.0. Attach the wheel,

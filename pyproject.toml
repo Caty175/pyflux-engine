@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Local and Redis-backed Python task scheduling with durable PostgreSQL workflows"
 requires-python = ">=3.12"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 dependencies = [
     "alembic>=1.16",
     "fastapi>=0.168.1",

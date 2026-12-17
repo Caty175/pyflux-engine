@@ -1,6 +1,8 @@
 name: Dependency audit
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   pull_request:
     paths: [uv.lock, pyproject.toml]
   schedule:
