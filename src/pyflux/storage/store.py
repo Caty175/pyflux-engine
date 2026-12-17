@@ -6,12 +6,13 @@ from uuid import UUID, uuid4
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+from sqlalchemy import text
 
 from ..broker.redis import Delivery, RedisBroker, retry_delay
 from ..core.executor import execute
 from ..core.task import Task
 from ..scheduler.engine import PyFlux
-from .migrate import upgrade
+from .migrate import database_engine, upgrade
 
 
 class Conflict(Exception):
@@ -63,11 +64,32 @@ class Store:
             "postgresql://pyflux:pyflux_dev@127.0.0.1:15432/pyflux",
         )
 
+        self.engine = database_engine(self.dsn)
+
     def connect(self) -> Any:
         return psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3)
 
     def setup(self) -> None:
-        upgrade(self.dsn)
+        upgrade(self.engine)
+
+    def metrics(self) -> dict[str, Any]:
+        # Read both gauges from the same PostgreSQL snapshot.
+        query = text("""
+            SELECT COALESCE(jsonb_object_agg(status, n), '{}'::jsonb) AS tasks,
+                (SELECT count(*) FROM outbox_events
+                 WHERE NOT closed AND published_at IS NULL) AS outbox_pending
+            FROM (SELECT status, count(*) AS n FROM tasks GROUP BY status) AS counts
+        """)
+        with self.engine.connect() as db:
+            return dict(db.execute(query).mappings().one())
+
+    def workers(self) -> list[dict[str, Any]]:
+        query = text("""
+            SELECT *, heartbeat > now()-interval '15 seconds' AS online
+            FROM workers ORDER BY name
+        """)
+        with self.engine.connect() as db:
+            return [dict(row) for row in db.execute(query).mappings()]
 
     def submit(
         self, steps: dict[str, Any], workflow: UUID | None = None

@@ -136,10 +136,7 @@ def create_api(
 
     @api.get("/workers")
     def workers():
-        with database.connect() as db:
-            return db.execute(
-                "SELECT *, heartbeat > now()-interval '15 seconds' AS online FROM workers ORDER BY name"
-            ).fetchall()
+        return database.workers()
 
     @api.post("/workflows", status_code=202)
     def workflow(body: Workflow):
@@ -166,17 +163,7 @@ def create_api(
 
     @api.get("/metrics/json")
     def metrics():
-        with database.connect() as db:
-            counts = db.execute(
-                "SELECT status,count(*) AS n FROM tasks GROUP BY status"
-            ).fetchall()
-            backlog = db.execute(
-                "SELECT count(*) AS n FROM outbox_events WHERE NOT closed AND published_at IS NULL"
-            ).fetchone()
-            return {
-                "tasks": {r["status"]: r["n"] for r in counts},
-                "outbox_pending": backlog["n"],
-            }
+        return database.metrics()
 
     @api.get("/metrics", response_class=Response)
     def scrape() -> Response:
